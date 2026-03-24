@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ENG. MESHAQ provides advanced oil and gas data analytics, predictive maintenance, and reservoir optimization solutions for the energy sector.">
+    <meta name="keywords" content="oil and gas data analytics, reservoir analytics, production optimization, predictive maintenance oil and gas, AI in upstream operations">
+    <title>ENG. MESHAQ | Oil & Gas Data Analytics Solutions</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-black: #050505;
+            --bg-dark-blue: #0a1128;
+            --bg-panel: #111827;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent-orange: #ff6b35;
+            --accent-orange-hover: #e55a2b;
+            --accent-green: #00e676;
+            --white: #ffffff;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --font-main: 'Inter', sans-serif;
+            --font-heading: 'Rajdhani', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-black);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* Typography & Utilities */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--accent-orange);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 3rem;
+        }
+        .highlight { color: var(--accent-orange); }
+        .green-highlight { color: var(--accent-green); }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        .btn-primary {
+            background-color: var(--accent-orange);
+            color: var(--white);
+            border: 2px solid var(--accent-orange);
+        }
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--accent-orange);
+            box-shadow: 0 0 15px rgba(255, 107, 53, 0.4);
+        }
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--border-color);
+        }
+        .btn-secondary:hover {
+            border-color: var(--white);
+            background-color: rgba(255,255,255,0.05);
+        }
+
+        section { padding: 6rem 5%; }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10, 17, 40, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--white);
+        }
+        .logo span { color: var(--accent-orange); }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent-orange); }
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; }
+
+        /* Hero Section */
+        #home {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(10, 17, 40, 0.85), rgba(5, 5, 5, 0.95)), 
+                        url('https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            padding-top: 80px;
+        }
+        .hero-content {
+            max-width: 800px;
+        }
+        .hero-tag {
+            display: inline-block;
+            background: rgba(0, 230, 118, 0.1);
+            color: var(--accent-green);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(0, 230, 118, 0.3);
+        }
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+        .hero-desc {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 650px;
+        }
+        .hero-btns { display: flex; gap: 1rem; }
+
+        /* Trust Indicators */
+        .trust-bar {
+            background-color: var(--bg-dark-blue);
+            padding: 2rem 5%;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+        }
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .trust-item i { color: var(--accent-green); font-size: 1.2rem; }
+
+        /* Problem vs Solution */
+        #approach { background-color: var(--bg-black); }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .approach-box {
+            background: var(--bg-panel);
+            padding: 2.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        .approach-box h3 { font-size: 1.8rem; margin-bottom: 1.5rem; }
+        .approach-list li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        .approach-list i { margin-top: 5px; }
+        .problem i { color: #ef4444; }
+        .solution i { color: var(--accent-green); }
+
+        /* Services Section */
+        #services { background-color: var(--bg-dark-blue); }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .service-card {
+            background: var(--bg-panel);
+            padding: 2.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-color: var(--accent-orange);
+        }
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--accent-orange);
+            margin-bottom: 1.5rem;
+        }
+        .service-title { font-size: 1.4rem; margin-bottom: 1rem; }
+        .service-desc { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+        .service-benefits { font-size: 0.85rem; color: var(--white); border-top: 1px solid var(--border-color); padding-top: 1rem;}
+        .service-benefits i { color: var(--accent-green); margin-right: 8px; }
+
+        /* Solutions / Use Cases */
+        #solutions { background-color: var(--bg-black); }
+        .use-case {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(90deg, var(--bg-panel) 0%, rgba(17,24,39,0) 100%);
+            padding: 2rem;
+            border-left: 4px solid var(--accent-orange);
+            border-radius: 0 8px 8px 0;
+        }
+        .use-case h3 { font-size: 1.6rem; color: var(--white); }
+        .use-case p { color: var(--text-muted); }
+        .use-case strong { color: var(--white); }
+
+        /* Case Studies */
+        #case-studies { background-color: var(--bg-dark-blue); }
+        .case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; }
+        .case-card {
+            background: var(--bg-black);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .case-content { padding: 2rem; }
+        .case-tag { color: var(--accent-orange); font-weight: 600; font-size: 0.85rem; margin-bottom: 0.5rem; display: block; }
+        .case-title { font-size: 1.5rem; margin-bottom: 1rem; }
+        .case-metric { display: flex; gap: 2rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); }
+        .metric-item h4 { color: var(--accent-green); font-size: 1.8rem; }
+        .metric-item span { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; }
+
+        /* About Section */
+        #about { background-color: var(--bg-black); }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .about-image { position: relative; }
+        .about-image img { width: 100%; border-radius: 8px; filter: grayscale(20%); }
+        .about-overlay {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--accent-orange);
+            padding: 2rem;
+            border-radius: 8px;
+            color: var(--white);
+        }
+        .about-text h3 { font-size: 2rem; margin-bottom: 1rem; }
+        .about-text p { color: var(--text-muted); margin-bottom: 1.5rem; }
+        .core-values { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+        .value-item { background: var(--bg-panel); padding: 1rem; border-radius: 4px; display: flex; align-items: center; gap: 10px; font-weight: 600; }
+        .value-item i { color: var(--accent-orange); }
+
+        /* Insights / Blog */
+        #insights { background-color: var(--bg-dark-blue); }
+        .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .blog-card { background: var(--bg-panel); border-radius: 8px; padding: 2rem; border: 1px solid var(--border-color); }
+        .blog-date { font-size: 0.8rem; color: var(--accent-green); margin-bottom: 0.5rem; display: block; }
+        .blog-title { font-size: 1.3rem; margin-bottom: 1rem; transition: color 0.3s; cursor: pointer; }
+        .blog-title:hover { color: var(--accent-orange); }
+        .blog-excerpt { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+        .read-more { color: var(--white); font-weight: 600; font-size: 0.9rem; text-transform: uppercase; }
+        .read-more i { margin-left: 5px; transition: transform 0.3s; }
+        .read-more:hover i { transform: translateX(5px); color: var(--accent-orange); }
+
+        /* Contact Section */
+        #contact { background-color: var(--bg-black); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+        .contact-info h3 { font-size: 2rem; margin-bottom: 1.5rem; }
+        .contact-info p { color: var(--text-muted); margin-bottom: 2rem; }
+        .contact-details { margin-bottom: 2rem; }
+        .contact-details li { display: flex; align-items: center; gap: 15px; margin-bottom: 1.5rem; font-size: 1.1rem; }
+        .contact-details i { color: var(--accent-orange); font-size: 1.5rem; width: 30px; }
+        
+        .contact-form { background: var(--bg-panel); padding: 3rem; border-radius: 8px; border: 1px solid var(--border-color); }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: var(--white);
+            font-family: var(--font-main);
+        }
+        .form-control:focus { outline: none; border-color: var(--accent-orange); }
+        textarea.form-control { resize: vertical; min-height: 120px; }
+        .contact-form .btn { width: 100%; text-align: center; }
+
+        /* Footer */
+        footer { background-color: #02040a; padding: 4rem 5% 2rem; border-top: 1px solid rgba(255,255,255,0.05); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem; margin-bottom: 3rem; }
+        .footer-about p { color: var(--text-muted); margin-top: 1rem; max-width: 400px; }
+        .footer-links h4 { margin-bottom: 1.5rem; font-size: 1.2rem; }
+        .footer-links li { margin-bottom: 0.8rem; }
+        .footer-links a { color: var(--text-muted); transition: color 0.3s; }
+        .footer-links a:hover { color: var(--accent-orange); }
+        .footer-bottom { text-align: center; padding-top: 2rem; border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.9rem; }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .grid-2, .about-grid, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
+            .hero-title { font-size: 3rem; }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--bg-dark-blue);
+                padding: 2rem;
+                border-bottom: 1px solid var(--border-color);
+            }
+            .nav-links.active { display: flex; }
+            .menu-toggle { display: block; }
+            .hero-title { font-size: 2.5rem; }
+            .section-title { font-size: 2rem; }
+            .hero-btns { flex-direction: column; }
+            .btn { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">ENG. <span>MESHAQ</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#solutions">Solutions</a></li>
+            <li><a href="#case-studies">Case Studies</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#insights">Insights</a></li>
+            <li><a href="#contact" class="btn btn-primary" style="padding: 10px 20px;">Contact Us</a></li>
+        </ul>
+        <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home">
+        <div class="container hero-content">
+            <div class="hero-tag"><i class="fas fa-satellite-dish"></i> Data-Driven Oil & Gas Optimization</div>
+            <h1 class="hero-title">Transforming Energy Through <span class="highlight">Engineering Intelligence</span></h1>
+            <p class="hero-desc">Maximize reservoir recovery, eliminate unplanned downtime, and optimize production with advanced predictive modeling and machine learning tailored for the oil and gas sector.</p>
+            <div class="hero-btns">
+                <a href="#contact" class="btn btn-primary">Request Consultation</a>
+                <a href="#services" class="btn btn-secondary">Explore Solutions</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Trust Indicators -->
+    <div class="trust-bar">
+        <div class="trust-item"><i class="fas fa-check-circle"></i> Trusted by Energy Professionals</div>
+        <div class="trust-item"><i class="fas fa-shield-alt"></i> ISO Compliant Data Architecture</div>
+        <div class="trust-item"><i class="fas fa-industry"></i> Upstream, Midstream & Downstream</div>
+        <div class="trust-item"><i class="fas fa-chart-line"></i> Proven ROI & Cost Reduction</div>
+    </div>
+
+    <!-- Problem vs Solution Section -->
+    <section id="approach">
+        <div class="container">
+            <h2 class="section-title">Why Traditional Engineering Isn't Enough</h2>
+            <p class="section-subtitle">Bridging the gap between physics and data</p>
+
+            <div class="grid-2">
+                <div class="approach-box problem">
+                    <h3>The Challenges</h3>
+                    <ul class="approach-list">
+                        <li><i class="fas fa-times-circle"></i> <div><strong>Rapid Production Decline:</strong> Inability to accurately forecast complex reservoir behaviors.</div></li>
+                        <li><i class="fas fa-times-circle"></i> <div><strong>Unplanned Equipment Failure:</strong> Reactive maintenance leading to million-dollar NPT (Non-Productive Time).</div></li>
+                        <li><i class="fas fa-times-circle"></i> <div><strong>Siloed Operations:</strong> Disconnected SCADA, drilling, and production data preventing holistic optimization.</div></li>
+                    </ul>
+                </div>
+                <div class="approach-box solution">
+                    <h3>The ENG. MESHAQ Solution</h3>
+                    <ul class="approach-list">
+                        <li><i class="fas fa-check-circle"></i> <div><strong>Predictive Reservoir Analytics:</strong> Machine learning models combined with decline curve analysis.</div></li>
+                        <li><i class="fas fa-check-circle"></i> <div><strong>AI Predictive Maintenance:</strong> Sensor data analytics to foresee and prevent pump and compressor failures.</div></li>
+                        <li><i class="fas fa-check-circle"></i> <div><strong>Unified Data Pipelines:</strong> Seamless data engineering transforming raw sensor metrics into actionable dashboards.</div></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">Core Analytical Capabilities</h2>
+            <p class="section-subtitle">Advanced Services for the Digital Oilfield</p>
+
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <i class="fas fa-water service-icon"></i>
+                    <h3 class="service-title">Reservoir Analytics</h3>
+                    <p class="service-desc">Enhance ultimate recovery with AI-driven forecasting, automated Decline Curve Analysis (DCA), and dynamic reservoir simulation support.</p>
+                    <div class="service-benefits">
+                        <i class="fas fa-arrow-up"></i> Increases EUR and forecasting precision.
+                    </div>
+                </div>
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <i class="fas fa-tachometer-alt service-icon"></i>
+                    <h3 class="service-title">Production Optimization</h3>
+                    <p class="service-desc">Real-time monitoring and bottleneck detection across wellpads. We optimize artificial lift systems and surface facilities using continuous data streams.</p>
+                    <div class="service-benefits">
+                        <i class="fas fa-arrow-up"></i> Maximizes daily barrel output.
+                    </div>
+                </div>
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <i class="fas fa-cogs service-icon"></i>
+                    <h3 class="service-title">Predictive Maintenance</h3>
+                    <p class="service-desc">Deploy failure prediction models for ESPs, rod pumps, and compressors. Transition from reactive to proactive maintenance.</p>
+                    <div class="service-benefits">
+                        <i class="fas fa-arrow-down"></i> Reduces unplanned downtime by up to 30%.
+                    </div>
+                </div>
+                <!-- Service 4 -->
+                <div class="service-card">
+                    <i class="fas fa-database service-icon"></i>
+                    <h3 class="service-title">Data Engineering</h3>
+                    <p class="service-desc">Robust data pipelines integrating SCADA, IoT sensors, and historical logs. We clean, transform, and structure your data for advanced modeling.</p>
+                    <div class="service-benefits">
+                        <i class="fas fa-check"></i> Single source of truth for all engineering data.
+                    </div>
+                </div>
+                <!-- Service 5 -->
+                <div class="service-card">
+                    <i class="fas fa-brain service-icon"></i>
+                    <h3 class="service-title">AI & Machine Learning</h3>
+                    <p class="service-desc">Custom predictive models and optimization algorithms built specifically for petroleum engineering challenges and decision support.</p>
+                    <div class="service-benefits">
+                        <i class="fas fa-bolt"></i> Automates complex analytical workflows.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions / Use Cases Section -->
+    <section id="solutions">
+        <div class="container">
+            <h2 class="section-title">Real-World Application Scenarios</h2>
+            <p class="section-subtitle">How we apply data to solve engineering problems</p>
+
+            <div class="container" style="max-width: 900px;">
+                <div class="use-case">
+                    <h3><i class="fas fa-wrench highlight"></i> Reducing Production Downtime</h3>
+                    <p><strong>The Problem:</strong> Frequent failures of Electrical Submersible Pumps (ESPs) in offshore fields causing massive revenue loss.</p>
+                    <p><strong>Our Approach:</strong> We ingest historical vibration, temperature, and amperage data, training an anomaly detection algorithm to flag degradation signatures days before failure.</p>
+                    <p><strong>The Outcome:</strong> Operators schedule targeted maintenance during planned operational windows, virtually eliminating sudden catastrophic failures.</p>
+                </div>
+
+                <div class="use-case">
+                    <h3><i class="fas fa-chart-area highlight"></i> Improving Reservoir Recovery</h3>
+                    <p><strong>The Problem:</strong> Traditional physics-based simulators taking weeks to run, making rapid field development planning impossible.</p>
+                    <p><strong>Our Approach:</strong> Developing surrogate AI models trained on physics-based simulation results to instantly predict pressure depletion and water cut trends under various injection scenarios.</p>
+                    <p><strong>The Outcome:</strong> Rapid scenario testing allowing reservoir engineers to optimize well placement and injection rates in minutes, maximizing ultimate recovery.</p>
+                </div>
+
+                <div class="use-case">
+                    <h3><i class="fas fa-drafting-compass highlight"></i> Optimizing Drilling Operations</h3>
+                    <p><strong>The Problem:</strong> Invisible lost time (ILT) and high risk of stuck pipe incidents during complex directional drilling.</p>
+                    <p><strong>Our Approach:</strong> Real-time streaming of MWD/LWD and surface sensor data into a predictive model that identifies micro-variations in torque and drag.</p>
+                    <p><strong>The Outcome:</strong> Alerts drillers to anomalies immediately, reducing stuck pipe incidents and cutting drilling days per well.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies Section -->
+    <section id="case-studies">
+        <div class="container">
+            <h2 class="section-title">Proven Results</h2>
+            <p class="section-subtitle">Case Studies & Project Success</p>
+
+            <div class="case-grid">
+                <!-- Case Study 1 -->
+                <div class="case-card">
+                    <div class="case-content">
+                        <span class="case-tag">Offshore Operator</span>
+                        <h3 class="case-title">Predictive Maintenance for Deepwater ESPs</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;"><strong>Challenge:</strong> An operator faced unpredictable pump failures costing millions in intervention vessels and lost production.<br><br>
+                        <strong>Solution:</strong> Implemented a live machine learning dashboard monitoring 40+ sensor variables per well to detect pre-failure anomalies.</p>
+                        
+                        <div class="case-metric">
+                            <div class="metric-item">
+                                <h4>25%</h4>
+                                <span>Downtime Reduction</span>
+                            </div>
+                            <div class="metric-item">
+                                <h4>$4.2M</h4>
+                                <span>Annual Savings</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case Study 2 -->
+                <div class="case-card">
+                    <div class="case-content">
+                        <span class="case-tag">Onshore Shale Field</span>
+                        <h3 class="case-title">AI-Driven Decline Curve Analysis</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;"><strong>Challenge:</strong> Rapid unconventional well decline made reserves forecasting highly inaccurate using standard Arps equations.<br><br>
+                        <strong>Solution:</strong> Developed a hybrid physics-informed neural network (PINN) to analyze thousands of historically analogous wells.</p>
+                        
+                        <div class="case-metric">
+                            <div class="metric-item">
+                                <h4>15%</h4>
+                                <span>Forecast Accuracy ↑</span>
+                            </div>
+                            <div class="metric-item">
+                                <h4>3 Days</h4>
+                                <span>Analysis Time Saved</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#contact" class="btn btn-secondary">Discuss Your Project</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About ENG. MESHAQ</h2>
+            <p class="section-subtitle">Where Petroleum Engineering meets Data Science</p>
+
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Data Engineering Analytics">
+                    <div class="about-overlay">
+                        <h4>10+ Years Experience</h4>
+                        <p style="margin:0; font-size:0.9rem;">in Energy & Analytics</p>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <h3>Bridging the gap between the field and the code.</h3>
+                    <p>Founded by Eng. Meshaq, an expert straddling the disciplines of petroleum engineering and advanced data science, our firm exists to digitize and optimize the oilfield.</p>
+                    <p>We understand that raw data is useless without engineering context. Our mission is to transform siloed, chaotic oil and gas data into predictive intelligence that drives financial and operational success.</p>
+                    
+                    <div class="core-values">
+                        <div class="value-item"><i class="fas fa-lightbulb"></i> Innovation</div>
+                        <div class="value-item"><i class="fas fa-bullseye"></i> Precision</div>
+                        <div class="value-item"><i class="fas fa-shield-alt"></i> Reliability</div>
+                        <div class="value-item"><i class="fas fa-chart-pie"></i> Data-Driven</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insights / Blog Section -->
+    <section id="insights">
+        <div class="container">
+            <h2 class="section-title">Industry Insights</h2>
+            <p class="section-subtitle">Latest from our technical blog</p>
+
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <span class="blog-date">March 12, 2026</span>
+                    <h3 class="blog-title">How Data Analytics is Transforming Reservoir Engineering</h3>
+                    <p class="blog-excerpt">Explore how machine learning is replacing traditional, time-consuming simulation models with rapid, highly accurate surrogate models...</p>
+                    <a href="#" class="read-more">Read Article <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="blog-card">
+                    <span class="blog-date">February 28, 2026</span>
+                    <h3 class="blog-title">The ROI of Predictive Maintenance in Oil & Gas</h3>
+                    <p class="blog-excerpt">A deep dive into the financial metrics of switching from reactive to proactive maintenance strategies on offshore platforms...</p>
+                    <a href="#" class="read-more">Read Article <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="blog-card">
+                    <span class="blog-date">February 10, 2026</span>
+                    <h3 class="blog-title">AI in Upstream Operations: Beyond the Hype</h3>
+                    <p class="blog-excerpt">Separating buzzwords from reality. What artificial intelligence can and cannot do for modern drilling and completion engineers...</p>
+                    <a href="#" class="read-more">Read Article <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2 class="section-title" style="text-align: left;">Let's Optimize Your Operations</h2>
+                    <p>Ready to unlock the value of your oil and gas data? Book a free technical consultation with Eng. Meshaq to discuss your operational bottlenecks and data infrastructure.</p>
+                    
+                    <ul class="contact-details">
+                        <li><i class="fas fa-envelope"></i> contact@engmeshaq-analytics.com</li>
+                        <li><i class="fas fa-phone-alt"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Global Consulting (Remote & On-Site)</li>
+                    </ul>
+                </div>
+
+                <div class="contact-form">
+                    <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Thank you for your message. Eng. Meshaq will contact you shortly.');">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Corporate Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Company Name" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" placeholder="Describe your operational challenge or data goals..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Book a Free Consultation</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="logo">ENG. <span>MESHAQ</span></div>
+                    <p>Transforming oil & gas operations using advanced data analytics, predictive modeling, and engineering intelligence. Maximize recovery, minimize downtime.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Solutions</h4>
+                    <ul>
+                        <li><a href="#services">Reservoir Analytics</a></li>
+                        <li><a href="#services">Production Optimization</a></li>
+                        <li><a href="#services">Predictive Maintenance</a></li>
+                        <li><a href="#services">Data Engineering</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#case-studies">Case Studies</a></li>
+                        <li><a href="#insights">Insights / Blog</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ENG. MESHAQ – Oil & Gas Data Analytics Solutions. All Rights Reserved.</p>
+                <p style="margin-top: 5px; font-size: 0.8rem;">Specialists in: Oil and Gas Data Analytics | Reservoir Analytics | Predictive Maintenance Oil and Gas</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu & Smooth Scroll -->
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Add background to navbar on scroll
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(10, 17, 40, 0.98)';
+                nav.style.boxShadow = '0 4px 20px rgba(0,0,0,0.5)';
+            } else {
+                nav.style.background = 'rgba(10, 17, 40, 0.95)';
+                nav.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
